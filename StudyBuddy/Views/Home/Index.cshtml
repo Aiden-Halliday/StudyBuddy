@@ -1,8 +1,102 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<link rel="stylesheet" href="~/css/Home/Homepage.css" asp-append-version="true" />
+
+<div class="homepage">
+
+    <section class="welcome-section">
+        <div class="welcome-content">
+            <span class="section-eyebrow">WELCOME TO STUDYBUDDY</span>
+
+            <h1>Learning is better <span>together.</span></h1>
+
+            <p>
+                Connect with other students, share ideas, and make the most of your learning experience.
+            </p>
+
+            <div class="hero-actions">
+                @if (isAuthenticated)
+                {
+                    <a asp-controller="Profile" asp-action="Index" class="primary-button">View Profile</a>
+
+                    <a asp-controller="Search" asp-action="Index" class="secondary-button">Find Students</a>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Register" class="primary-button">Get Started</a>
+
+                    <a asp-controller="Account" asp-action="Login" class="secondary-button">Log In</a>
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="section-heading">
+            <h2>Explore StudyBuddy</h2>
+            <p>Everything you need to learn and connect.</p>
+        </div>
+
+        <div class="feature-grid">
+            @if (isAuthenticated)
+            {
+                <a asp-controller="Profile" asp-action="Index" class="feature-card">
+                    <i class="bi bi-person-lines-fill"></i>
+                    <h3>My Profile</h3>
+                    <p>Showcase your interests, skills, and personality.</p>
+                </a>
+
+                <a asp-controller="Search" asp-action="Index" class="feature-card">
+                    <i class="bi bi-people-fill"></i>
+                    <h3>Find Study Buddies</h3>
+                    <p>Discover students with similar interests and goals.</p>
+                </a>
+
+                <a asp-controller="ChatGroup" asp-action="Index" class="feature-card">
+                    <i class="bi bi-chat-square-text-fill"></i>
+                    <h3>Chat Groups</h3>
+                    <p>Share ideas and collaborate with other students.</p>
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Register" class="feature-card">
+                    <i class="bi bi-person-lines-fill"></i>
+                    <h3>Create Your Profile</h3>
+                    <p>Introduce yourself and showcase your interests.</p>
+                </a>
+
+                <a asp-controller="Account" asp-action="Register" class="feature-card">
+                    <i class="bi bi-people-fill"></i>
+                    <h3>Find Study Buddies</h3>
+                    <p>Meet students who share your learning goals.</p>
+                </a>
+
+                <a asp-controller="Account" asp-action="Register" class="feature-card">
+                    <i class="bi bi-chat-square-text-fill"></i>
+                    <h3>Learn Together</h3>
+                    <p>Exchange ideas and support one another.</p>
+                </a>
+            }
+        </div>
+    </section>
+
+    @if (!isAuthenticated)
+    {
+        <section class="cta-banner">
+            <div>
+                <span class="section-eyebrow">YOUR NEXT CHAPTER</span>
+                <h2>Get Started</h2>
+                <p>
+                    Create your StudyBuddy account and start connecting with other students.
+                </p>
+            </div>
+
+            <a asp-controller="Account" asp-action="Register" class="cta-button"> Join StudyBuddy <i class="bi bi-arrow-right"></i> </a>
+        </section>
+    }
+
 </div>

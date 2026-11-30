@@ -7,193 +7,169 @@
 
     var viewerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-    var canVote = User.Identity?.IsAuthenticated == true &&
-                  viewerId != Model.UserId;
+    var canVote = User.Identity?.IsAuthenticated == true && viewerId != Model.UserId;
 }
 
-@if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success" role="status">
-        @TempData["SuccessMessage"]
-    </div>
-}
+<link rel="stylesheet" href="~/css/Profile/DedicatedProfile.css" asp-append-version="true" />
 
-<div class="card shadow-sm mb-4">
-    <div class="card-body">
-        <div class="d-flex flex-column align-items-center justify-content-center gap-4 mb-3">
+<div class="public-profile-page">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success profile-success-alert" role="status">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="public-profile-card">
+
+        <div class="public-profile-header">
 
             @if (!string.IsNullOrEmpty(Model.ProfileImageKey))
             {
                 <img src="@Url.Action("Image", "Profile", new { userId = Model.UserId })"
                      alt="@Model.DisplayName's profile picture"
-                     class="rounded-circle border"
-                     style="width: 120px; height: 120px; object-fit: cover;" />
+                     class="public-profile-image" />
             }
             else
             {
-                <div class="rounded-circle border bg-light d-flex align-items-center justify-content-center"
-                     style="width: 120px; height: 120px;">
-                    <span class="text-muted text-center">
-                        No picture
-                    </span>
+                <div class="public-profile-placeholder">
+                    <i class="bi bi-person"></i>
                 </div>
             }
 
-            <h3 class="mb-0">@Model.DisplayName</h3>
+            <h1>@Model.DisplayName</h1>
 
-            <!-- Reputation percentage -->
-            <div class="text-center">
+            <div class="profile-reputation">
                 @if (Model.TotalVotes > 0)
                 {
-                    <h4 class="text-success mb-1">
+                    <span class="reputation-percentage">
                         @(Model.HelpfulPercentage?.ToString("0"))%
-                    </h4>
+                    </span>
 
-                    <p class="mb-1">
-                        found this student helpful
-                    </p>
+                    <p>found this student helpful</p>
 
-                    <small class="text-muted">
+                    <small>
                         @Model.PositiveVotes positive out of
                         @Model.TotalVotes total votes
                     </small>
                 }
                 else
                 {
-                    <p class="text-muted mb-0">
+                    <p class="no-reputation">
+                        <i class="bi bi-star me-1"></i>
                         No ratings yet
                     </p>
                 }
             </div>
+        </div>
 
-            <!-- Strengths -->
-            <div class="text-center">
-                <h6 class="fw-semibold text-success mb-2">
-                    <i class="bi bi-check-circle-fill me-1"></i>
+        <div class="public-profile-skills">
+
+            <section class="public-skill-section strengths-section">
+
+                <h2>
+                    <i class="bi bi-check-circle-fill"></i>
                     Strengths
-                </h6>
+                </h2>
 
                 @if (Model.Skills.Any(s => s.Type == SkillType.Strength))
                 {
-                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <div class="public-skill-list">
                         @foreach (var skill in Model.Skills.Where(s => s.Type == SkillType.Strength))
                         {
-                            <span class="badge bg-success-subtle text-success border border-success-subtle p-2">
-                                @skill.Skill.Name
-                            </span>
+                            <span class="public-skill-badge strength-badge">@skill.Skill.Name</span>
                         }
                     </div>
                 }
                 else
                 {
-                    <span class="text-muted small">
-                        No strengths listed.
-                    </span>
+                    <p class="no-skills-message">No strengths listed.</p>
                 }
-            </div>
 
-            <!-- Weaknesses -->
-            <div class="text-center">
-                <h6 class="fw-semibold text-danger mb-2">
-                    <i class="bi bi-exclamation-circle-fill me-1"></i>
+            </section>
+
+            <section class="public-skill-section weaknesses-section">
+
+                <h2>
+                    <i class="bi bi-exclamation-circle-fill"></i>
                     Weaknesses
-                </h6>
+                </h2>
 
                 @if (Model.Skills.Any(s => s.Type == SkillType.Weakness))
                 {
-                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <div class="public-skill-list">
                         @foreach (var skill in Model.Skills.Where(s => s.Type == SkillType.Weakness))
                         {
-                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle p-2">
-                                @skill.Skill.Name
-                            </span>
+                            <span class="public-skill-badge weakness-badge">@skill.Skill.Name</span>
                         }
                     </div>
                 }
                 else
                 {
-                    <span class="text-muted small">
-                        No weaknesses listed.
-                    </span>
+                    <p class="no-skills-message">No weaknesses listed.</p>
                 }
-            </div>
 
-            <!-- Student voting -->
-            @if (canVote)
-            {
-                <section class="text-center border-top pt-4 w-100"
-                         aria-label="Rate student">
+            </section>
 
-                    <h5>Studied with this student before?</h5>
-
-                    <p class="text-muted">
-                        Rate your experience with them.
-                    </p>
-
-                    @if (Model.CurrentUserVote.HasValue)
-                    {
-                        <p class="small text-muted">
-                            Your current vote:
-                            <strong>
-                                @(Model.CurrentUserVote.Value
-                                    ? "Helpful"
-                                    : "Not helpful")
-                            </strong>.
-                            You can change it below.
-                        </p>
-                    }
-
-                    <div class="d-flex justify-content-center gap-2 flex-wrap">
-
-                        <!-- Positive vote -->
-                        <form asp-controller="Reputation"
-                              asp-action="Vote"
-                              method="post">
-
-                            @Html.AntiForgeryToken()
-
-                            <input type="hidden"
-                                   name="userId"
-                                   value="@Model.UserId" />
-
-                            <input type="hidden"
-                                   name="isPositive"
-                                   value="true" />
-
-                            <button type="submit"
-                                    class="btn @(Model.CurrentUserVote == true ? "btn-success" : "btn-outline-success")">
-
-                                <i class="bi bi-hand-thumbs-up me-1"></i>
-                                Helpful
-                            </button>
-                        </form>
-
-                        <!-- Negative vote -->
-                        <form asp-controller="Reputation"
-                              asp-action="Vote"
-                              method="post">
-
-                            @Html.AntiForgeryToken()
-
-                            <input type="hidden"
-                                   name="userId"
-                                   value="@Model.UserId" />
-
-                            <input type="hidden"
-                                   name="isPositive"
-                                   value="false" />
-
-                            <button type="submit"
-                                    class="btn @(Model.CurrentUserVote == false ? "btn-danger" : "btn-outline-danger")">
-
-                                <i class="bi bi-hand-thumbs-down me-1"></i>
-                                Not helpful
-                            </button>
-                        </form>
-
-                    </div>
-                </section>
-            }
         </div>
+
+        <!-- Student Voting -->
+        @if (canVote)
+        {
+            <section class="public-profile-voting" aria-label="Rate student">
+
+                <h2>Studied with this student before?</h2>
+
+                <p>Share your experience to help other students.</p>
+
+                @if (Model.CurrentUserVote.HasValue)
+                {
+                    <div class="current-vote-message">
+                        Your current vote:
+                        <strong>
+                            @(Model.CurrentUserVote.Value ? "Helpful" : "Not helpful")
+                        </strong>.
+                        You can change it below.
+                    </div>
+                }
+
+                <div class="profile-vote-buttons">
+
+                    <form asp-controller="Reputation" asp-action="Vote" method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" name="userId" value="@Model.UserId" />
+
+                        <input type="hidden" name="isPositive" value="true" />
+
+                        <button type="submit" class="profile-vote-button helpful-vote @(Model.CurrentUserVote == true ? "selected" : "")">
+
+                            <i class="bi bi-hand-thumbs-up"></i>
+                            Helpful
+                        </button>
+                    </form>
+
+                    <form asp-controller="Reputation" asp-action="Vote" method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" name="userId" value="@Model.UserId" />
+
+                        <input type="hidden" name="isPositive" value="false" />
+
+                        <button type="submit" class="profile-vote-button unhelpful-vote @(Model.CurrentUserVote == false ? "selected" : "")">
+
+                            <i class="bi bi-hand-thumbs-down"></i>
+                            Not helpful
+                        </button>
+                    </form>
+
+                </div>
+            </section>
+        }
+
     </div>
 </div>

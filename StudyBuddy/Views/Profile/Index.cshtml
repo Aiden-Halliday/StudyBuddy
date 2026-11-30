@@ -1,172 +1,243 @@
 ﻿@model StudyBuddy.ViewModels.Profile.ProfileViewModel
 @using StudyBuddy.Models
+
 @{
     ViewData["Title"] = "Edit Profile";
+
+    var strengths = Model.Skills
+        .Where(s => s.Type == SkillType.Strength)
+        .ToList();
+
+    var weaknesses = Model.Skills
+        .Where(s => s.Type == SkillType.Weakness)
+        .ToList();
 }
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h1>@ViewData["Title"]</h1>
-        <p class="text-muted mb-0">Manage your profile and skills.</p>
+<link rel="stylesheet" href="~/css/Profile/EditProfile.css" asp-append-version="true" />
+
+<div class="profile-edit-page">
+    <div class="profile-page-header">
+        <div>
+            <span class="section-eyebrow">YOUR ACCOUNT</span>
+            <h1>Edit Profile</h1>
+            <p>Manage your profile picture and skills.</p>
+        </div>
+
+        <a asp-controller="Friend" asp-action="Requests" class="profile-action-button">
+            <i class="bi bi-person-plus"></i>
+            Friend Requests
+        </a>
     </div>
 
-    <a asp-controller="Friend"asp-action="Requests" class="btn btn-primary"> <i class="bi bi-person-plus"></i>Friend Requests</a>
-</div>
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
 
-<div class="card shadow-sm mb-4">
-    <div class="card-body">
-        <h5 class="card-title">Profile Picture</h5>
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
 
-        <div class="d-flex align-items-center gap-4 flex-wrap mb-3">
+    <section class="profile-edit-card">
+        <div class="profile-card-heading">
+            <div>
+                <h2>Profile Picture</h2>
+                <p>Personalize your StudyBuddy account.</p>
+            </div>
+            <i class="bi bi-camera"></i>
+        </div>
+
+        <div class="profile-picture-content">
 
             @if (!string.IsNullOrEmpty(Model.ProfileImageKey))
             {
-                <img src="@Url.Action("Image", "Profile",
-                     new { userId = Model.UserId })"
+                <img src="@Url.Action("Image", "Profile", new { userId = Model.UserId })"
                      alt="Profile Picture"
-                     class="rounded-circle border"
-                     style="width: 120px; height: 120px; object-fit: cover;" />
+                     class="profile-picture-preview" />
             }
             else
             {
-                <div class="rounded-circle border bg-light d-flex
-                    align-items-center justify-content-center"
-                     style="width: 120px; height: 120px;">
-                    <span class="text-muted text-center">
-                        No picture
-                    </span>
+                <div class="profile-picture-placeholder">
+                    <i class="bi bi-person"></i>
                 </div>
             }
 
-            <div>
-                <p class="text-muted mb-2">
-                    Upload a profile picture to personalize your account.
-                </p>
+            <div class="profile-upload-content">
+                <h3>Upload a new picture</h3>
+                <p>Choose an image to use as your profile picture.</p>
 
-                <form asp-controller="Profile"
-                      asp-action="UploadProfileImage"
-                      method="post"
-                      enctype="multipart/form-data">
-
+                <form asp-controller="Profile" asp-action="UploadProfileImage" method="post" enctype="multipart/form-data">
                     @Html.AntiForgeryToken()
 
                     <input type="file"
                            name="profileImage"
-                           class="form-control mb-2"
+                           class="form-control profile-file-input mb-3"
                            accept=".jpg,.jpeg,.png,.webp"
                            required />
 
-                    <button type="submit" class="btn btn-primary">
-                        Upload Profile Picture
+                    <button type="submit" class="profile-primary-button">
+                        <i class="bi bi-upload"></i>
+                        Upload Picture
                     </button>
                 </form>
 
-                <small class="text-muted d-block mt-2">
-                    Accepted formats: JPG, PNG, WebP. Maximum size: 5 MB.
-                </small>
+                <small>JPG, PNG, or WebP. Maximum size: 5 MB.</small>
             </div>
         </div>
-    </div>
-</div>
+    </section>
 
-@if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success">
-        @TempData["SuccessMessage"]
-    </div>
-}
+    <section class="profile-edit-card">
+        <div class="profile-card-heading">
+            <div>
+                <h2>Available Skills</h2>
+                <p>Add skills to highlight your strengths and areas for improvement.</p>
+            </div>
+            <i class="bi bi-stars"></i>
+        </div>
 
-@if (TempData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger">
-        @TempData["ErrorMessage"]
-    </div>
-}
-
-<div>
-    <table class="table table-striped table-hover sortable">
-        <thead>
-            <tr>
-                <th>Skill</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-
-        @foreach (var skill in Model.AvailableSkills)
-        {
-            var alreadyAdded = Model.Skills.Any(us => us.SkillId == skill.SkillId);
-
-            <tr>
-                <td>@skill.Name</td>
-                <td>
-                    @if (!alreadyAdded)
+        <div class="table-responsive">
+            <table class="table profile-skills-table">
+                <thead>
+                    <tr>
+                        <th>Skill</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var skill in Model.AvailableSkills)
                     {
-                        <div class="d-flex gap-2">
-                            <form asp-controller="Profile" asp-action="AddSkill" method="post"> 
+                        var alreadyAdded = Model.Skills.Any(
+                        us => us.SkillId == skill.SkillId);
+
+                        <tr>
+                            <td class="skill-name">@skill.Name</td>
+                            <td>
+                                @if (!alreadyAdded)
+                                {
+                                    <div class="skill-action-group">
+                                        <form asp-controller="Profile" asp-action="AddSkill" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="SelectedSkillId" value="@skill.SkillId" />
+                                            <input type="hidden" name="Type" value="@SkillType.Strength" />
+
+                                            <button type="submit" class="skill-strength-button">
+                                                <i class="bi bi-plus-circle"></i>
+                                                Strength
+                                            </button>
+                                        </form>
+
+                                        <form asp-controller="Profile" asp-action="AddSkill" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="SelectedSkillId" value="@skill.SkillId" />
+                                            <input type="hidden" name="Type" value="@SkillType.Weakness" />
+
+                                            <button type="submit" class="skill-weakness-button">
+                                                <i class="bi bi-plus-circle"></i>
+                                                Weakness
+                                            </button>
+                                        </form>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="skill-added-label">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        Already added
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="selected-skills-grid">
+
+        <section class="profile-edit-card selected-skill-card">
+            <div class="profile-card-heading">
+                <div>
+                    <h2>Strengths</h2>
+                    <p>Skills you're confident in.</p>
+                </div>
+                <i class="bi bi-award"></i>
+            </div>
+
+            @if (strengths.Any())
+            {
+                <div class="selected-skill-list">
+                    @foreach (var strength in strengths)
+                    {
+                        <div class="selected-skill-item strength-item">
+                            <span>@strength.Skill.Name</span>
+                            <form asp-controller="Profile" asp-action="RemoveSkill" method="post">
                                 @Html.AntiForgeryToken()
-                                <input type="hidden" name="SelectedSkillId" value="@skill.SkillId" />
+                                <input type="hidden"
+                                       name="userSkillId"
+                                       value="@strength.UserSkillId" />
 
-                                <input type="hidden" name="Type" value="@SkillType.Strength" />
-
-                                <button type="submit" class="btn btn-success btn-sm">Strength</button>
-                            </form>
-
-                            <form asp-controller="Profile" asp-action="AddSkill" method="post"> 
-                                @Html.AntiForgeryToken()
-                                <input type="hidden" name="SelectedSkillId" value="@skill.SkillId" />
-
-                                <input type="hidden" name="Type" value="@SkillType.Weakness" />
-
-                                <button type="submit" class="btn btn-warning btn-sm">Weakness</button>
+                                <button type="submit" class="skill-remove-button"
+                                        aria-label="Remove @strength.Skill.Name">
+                                    <i class="bi bi-trash"></i>
+                                </button>
                             </form>
                         </div>
                     }
-                    else
+                </div>
+            }
+            else
+            {
+                <p class="empty-skills-message">
+                    No strengths added yet.
+                </p>
+            }
+        </section>
+
+        <section class="profile-edit-card selected-skill-card">
+            <div class="profile-card-heading">
+                <div>
+                    <h2>Weaknesses</h2>
+                    <p>Areas you'd like to improve.</p>
+                </div>
+                <i class="bi bi-graph-up-arrow"></i>
+            </div>
+
+            @if (weaknesses.Any())
+            {
+                <div class="selected-skill-list">
+                    @foreach (var weakness in weaknesses)
                     {
-                        <span class="text-muted">Already added</span>
+                        <div class="selected-skill-item weakness-item">
+                            <span>@weakness.Skill.Name</span>
+
+                            <form asp-controller="Profile" asp-action="RemoveSkill" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden"
+                                       name="userSkillId"
+                                       value="@weakness.UserSkillId" />
+
+                                <button type="submit" class="skill-remove-button"
+                                        aria-label="Remove @weakness.Skill.Name">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </div>
                     }
-                </td>
-            </tr>
-        }
-        </tbody>
-    </table>
-</div>
+                </div>
+            }
+            else
+            {
+                <p class="empty-skills-message">
+                    No weaknesses added yet.
+                </p>
+            }
+        </section>
 
-<div>
-    <h3>Strengths</h3>
-    @foreach (var strength in Model.Skills)
-    {
-        @if (strength.Type == SkillType.Strength)
-        {
-            <ul>
-                @strength.Skill.Name
-                <form asp-controller="Profile" asp-action="RemoveSkill" method="post">
-                    @Html.AntiForgeryToken()
-                    <input type="hidden" name="userSkillId" value="@strength.UserSkillId" />
-
-                    <button type="submit" class="btn btn-danger btn-sm">Remove</button>
-                </form>
-            </ul>
-        }
-    }
-</div>
-
-<div>
-    <h3>Weaknesses</h3>
-    @foreach (var weakness in Model.Skills)
-    {
-        @if (weakness.Type == SkillType.Weakness)
-        {
-            <ul>
-                @weakness.Skill.Name
-                <form asp-controller="Profile" asp-action="RemoveSkill" method="post">
-                    @Html.AntiForgeryToken()
-                    <input type="hidden" name="userSkillId" value="@weakness.UserSkillId" />
-
-                    <button type="submit" class="btn btn-danger btn-sm">Remove</button>
-                </form>
-            </ul>
-        }
-    }
+    </div>
 </div>
