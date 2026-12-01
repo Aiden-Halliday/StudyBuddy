@@ -3,17 +3,23 @@
     ViewData["Title"] = "Login";
 }
 
-<h1>@ViewData["Title"]</h1>
+<link rel="stylesheet" href="~/css/Account/Login.css" asp-append-version="true" />
 
-<form id="loginForm" method="post">
-    <h2>Login to your account</h2>
-    <div>
-        <input asp-for="Email" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-        <label asp-for="Email">Email</label>
-    </div>
-    <div>
-        <input asp-for="Password" autocomplete="password" aria-required="true" />
-        <label asp-for="Password">Password</label>
-    </div>
-    <button id="loginSubmit" type="submit">Login</button>
-</form>
+<div class="loginFormWrapper">
+    <form id="loginForm" method="post">
+        <h2>Login to your account</h2>
+        <hr />
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="form-group">
+            <label asp-for="Email" class="control-label"></label>
+            <input asp-for="Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Password" class="control-label"></label>
+            <input asp-for="Password" class="form-control" autocomplete="current-password" aria-required="true" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <button id="loginSubmit" type="submit">Login</button>
+    </form>
+</div>
