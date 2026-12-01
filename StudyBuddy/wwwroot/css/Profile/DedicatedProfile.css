@@ -1,0 +1,252 @@
+﻿.public-profile-page {
+    max-width: 900px;
+    margin: 40px auto;
+    color: #302C28;
+}
+
+.public-profile-card {
+    padding: 35px;
+    background: #FFFCF7;
+    border: 1px solid #EAE1D6;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(48, 44, 40, 0.05);
+}
+
+.profile-success-alert {
+    border-radius: 9px;
+    margin-bottom: 22px;
+}
+
+.public-profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #EAE1D6;
+}
+
+.public-profile-image,
+.public-profile-placeholder {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    border: 4px solid #F0E9E0;
+    object-fit: cover;
+}
+
+.public-profile-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFF0E6;
+    color: #FE5000;
+    font-size: 3.2rem;
+}
+
+.public-profile-header h1 {
+    margin: 18px 0 14px;
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #302C28;
+}
+
+.profile-reputation {
+    text-align: center;
+}
+
+.reputation-percentage {
+    display: block;
+    color: #4D9565;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.profile-reputation p {
+    margin: 2px 0 5px;
+    color: #655D55;
+    font-size: 0.95rem;
+}
+
+.profile-reputation small {
+    color: #81786E;
+}
+
+.profile-reputation .no-reputation {
+    color: #81786E;
+    margin: 0;
+}
+
+.public-profile-skills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 28px 0;
+}
+
+.public-skill-section {
+    padding: 22px;
+    border: 1px solid #EAE1D6;
+    border-radius: 10px;
+    background: #F7F0E6;
+}
+
+    .public-skill-section h2 {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 18px;
+        font-family: Georgia, serif;
+        font-size: 1.2rem;
+    }
+
+.strengths-section h2 {
+    color: #34734B;
+}
+
+.weaknesses-section h2 {
+    color: #9A6425;
+}
+
+.public-skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.public-skill-badge {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 1px solid;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.strength-badge {
+    background: #EDF7F0;
+    border-color: #B8DCC6;
+    color: #34734B;
+}
+
+.weakness-badge {
+    background: #FFF5E8;
+    border-color: #EBD5B4;
+    color: #9A6425;
+}
+
+.no-skills-message {
+    margin: 0;
+    color: #81786E;
+    font-size: 0.9rem;
+}
+
+.public-profile-voting {
+    padding-top: 26px;
+    border-top: 1px solid #EAE1D6;
+    text-align: center;
+}
+
+    .public-profile-voting h2 {
+        margin-bottom: 8px;
+        font-family: Georgia, serif;
+        font-size: 1.4rem;
+    }
+
+    .public-profile-voting > p {
+        margin-bottom: 18px;
+        color: #81786E;
+        font-size: 0.95rem;
+    }
+
+.current-vote-message {
+    margin-bottom: 18px;
+    color: #81786E;
+    font-size: 0.9rem;
+}
+
+    .current-vote-message strong {
+        color: #302C28;
+    }
+
+.profile-vote-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+    .profile-vote-buttons form {
+        margin: 0;
+    }
+
+.profile-vote-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 140px;
+    padding: 10px 18px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.helpful-vote {
+    background: #EDF7F0;
+    border-color: #B8DCC6;
+    color: #34734B;
+}
+
+    .helpful-vote:hover,
+    .helpful-vote.selected {
+        background: #4D9565;
+        border-color: #4D9565;
+        color: white;
+    }
+
+.unhelpful-vote {
+    background: #FFF0E6;
+    border-color: #F0C7B5;
+    color: #B64A2C;
+}
+
+    .unhelpful-vote:hover,
+    .unhelpful-vote.selected {
+        background: #C75B3A;
+        border-color: #C75B3A;
+        color: white;
+    }
+
+@media (max-width: 768px) {
+    .public-profile-page {
+        margin: 25px 15px;
+    }
+
+    .public-profile-card {
+        padding: 25px 20px;
+    }
+
+    .public-profile-skills {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .public-profile-header h1 {
+        font-size: 1.7rem;
+    }
+
+    .profile-vote-buttons {
+        flex-direction: column;
+    }
+
+        .profile-vote-buttons form,
+        .profile-vote-button {
+            width: 100%;
+        }
+}

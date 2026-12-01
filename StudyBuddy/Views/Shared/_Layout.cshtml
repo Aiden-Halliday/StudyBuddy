@@ -16,106 +16,96 @@
     <link rel="stylesheet"
           href="~/StudyBuddy.styles.css"
           asp-append-version="true" />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 </head>
 
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand"
-                   asp-area=""
-                   asp-controller="Home"
-                   asp-action="Index">
-                    StudyBuddy
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid site-nav-container">
+
+                <a class="navbar-brand site-brand"asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/logo.webp"
+                         alt="StudyBuddy"
+                         class="site-logo" />
                 </a>
 
                 <button class="navbar-toggler"
                         type="button"
                         data-bs-toggle="collapse"
-                        data-bs-target=".navbar-collapse"
-                        aria-controls="navbarSupportedContent"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
                         aria-expanded="false"
                         aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Home"
-                               asp-action="Index">
-                                Home
-                            </a>
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Home"
-                               asp-action="Privacy">
-                                Privacy
-                            </a>
+                            <a class="nav-link" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
 
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             @if (User.IsInRole("Admin"))
                             {
-                                <li class="nav-item">
-                                    <a class="nav-link text-dark"
-                                       asp-controller="Admin"
-                                       asp-action="Index">User Accounts</a>
-                                </li>
-
-                                <li class="nav-item">
-                                    <a class="nav-link text-dark"
-                                       asp-controller="Admin"
-                                       asp-action="Skills">Skills</a>
-                                </li>
-
-                                <li class="nav-item">
-                                    <a class="nav-link text-dark"
-                                       asp-controller="Admin"
-                                       asp-action="Reports">
-                                        Reports
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle"
+                                       href="#"
+                                       id="adminDropdown"
+                                       role="button"
+                                       data-bs-toggle="dropdown"
+                                       aria-expanded="false">
+                                        Admin
                                     </a>
+
+                                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="Admin" asp-action="Index"> <i class="bi bi-people me-2"></i>
+                                                User Accounts
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="Admin" asp-action="Skills"> <i class="bi bi-tags me-2"></i>
+                                                Skills
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item" asp-controller="Admin" asp-action="Reports"> <i class="bi bi-flag me-2"></i>
+                                                Reports
+                                            </a>
+                                        </li>
+                                    </ul>
                                 </li>
                             }
 
                             <li class="nav-item">
-                                <a class="nav-link text-dark"
-                                   asp-area=""
-                                   asp-controller="Profile"
-                                   asp-action="Index">
+                                <a class="nav-link" asp-controller="Profile" asp-action="Index">
                                     Profile
                                 </a>
                             </li>
-
                             <li class="nav-item">
-                                <a class="nav-link text-dark"
-                                   asp-area=""
-                                   asp-controller="Search"
-                                   asp-action="Index">
+                                <a class="nav-link" asp-controller="Search" asp-action="Index">
                                     Search
                                 </a>
                             </li>
-
                             <li class="nav-item">
-                                <a class="nav-link text-dark"
-                                   asp-controller="ChatGroup"
-                                   asp-action="Index">
+                                <a class="nav-link" asp-controller="ChatGroup" asp-action="Index">
                                     Chat Groups
                                 </a>
                             </li>
-
-                            <li class="nav-item">
-                                <form asp-controller="Account"
-                                      asp-action="Logout"
-                                      method="post">
-                                    <button type="submit"
-                                            class="btn btn-link nav-link text-dark">
+                            <li class="nav-item ms-lg-2">
+                                <form asp-controller="Account" asp-action="Logout" method="post">
+                                    <button type="submit" class="nav-logout">
                                         Log out
                                     </button>
                                 </form>
@@ -124,23 +114,18 @@
                         else
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark"
-                                   asp-area=""
-                                   asp-controller="Account"
-                                   asp-action="Register">
-                                    Register
+                                <a class="nav-link" asp-controller="Account" asp-action="Login">
+                                    Log In
                                 </a>
                             </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link text-dark"
-                                   asp-area=""
-                                   asp-controller="Account"
-                                   asp-action="Login">
-                                    Login
+                            <li class="nav-item ms-lg-2">
+                                <a class="nav-register" asp-controller="Account" asp-action="Register">
+                                    Get Started
+                                    <i class="bi bi-arrow-right"></i>
                                 </a>
                             </li>
                         }
+
                     </ul>
                 </div>
             </div>
@@ -153,13 +138,12 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="site-footer">
         <div class="container">
-            &copy; 2026 - StudyBuddy -
-            <a asp-area=""
-               asp-controller="Home"
-               asp-action="Privacy">
-                Privacy
+            <p>&copy; 2026 StudyBuddy. All rights reserved.</p>
+
+            <a asp-area="" asp-controller="Home" asp-action="Privacy">
+                Privacy Policy
             </a>
         </div>
     </footer>

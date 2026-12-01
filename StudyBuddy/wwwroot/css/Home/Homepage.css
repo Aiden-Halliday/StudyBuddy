@@ -1,0 +1,301 @@
+﻿.homepage {
+    --paper: #FFFCF7;
+    --paper-soft: #F7F0E6;
+    --surface: #FFFFFF;
+    --ink: #302C28;
+    --muted: #81786E;
+    --orange: #FE5000;
+    --orange-dark: #D94400;
+    --border: #EAE1D6;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 35px 24px 65px;
+    color: var(--ink);
+}
+
+.welcome-section {
+    padding: 75px 65px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--paper);
+    background-image: repeating-linear-gradient( to bottom, transparent, transparent 37px, rgba(190, 174, 154, 0.13) 38px );
+}
+
+.welcome-content {
+    max-width: 650px;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    color: var(--orange);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.welcome-content h1 {
+    margin: 18px 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.7rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+    .welcome-content h1 span {
+        color: var(--orange);
+        font-style: italic;
+    }
+
+.welcome-content p {
+    max-width: 520px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border: 1px solid;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.primary-button {
+    border-color: var(--orange);
+    background: var(--orange);
+    color: white;
+}
+
+    .primary-button:hover {
+        border-color: var(--orange-dark);
+        background: var(--orange-dark);
+        color: white;
+    }
+
+.secondary-button {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--ink);
+}
+
+    .secondary-button:hover {
+        border-color: var(--orange);
+        color: var(--orange);
+    }
+
+.features-section {
+    padding-top: 65px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+    .section-heading h2 {
+        margin: 0 0 8px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+    .section-heading p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+    }
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--surface);
+    background-image: repeating-linear-gradient( to bottom, transparent, transparent 37px, rgba(190, 174, 154, 0.09) 38px );
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+    .feature-card:hover {
+        transform: translateY(-4px);
+        border-color: #E9B49D;
+        color: var(--ink);
+        box-shadow: 0 8px 20px rgba(50, 40, 30, 0.06);
+    }
+
+    .feature-card > i {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        margin-bottom: 22px;
+        border-radius: 8px;
+        background: #FFF1E8;
+        color: var(--orange);
+        font-size: 1.25rem;
+    }
+
+    .feature-card h3 {
+        margin: 0 0 9px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+
+    .feature-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.65;
+    }
+
+.cta-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-top: 65px;
+    padding: 38px 42px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--paper-soft);
+    background-image: repeating-linear-gradient( to bottom, transparent, transparent 37px, rgba(190, 174, 154, 0.13) 38px );
+}
+
+    .cta-banner h2 {
+        margin: 10px 0;
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.9rem;
+        font-weight: 700;
+    }
+
+    .cta-banner p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+.cta-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border: 1px solid var(--orange);
+    border-radius: 5px;
+    background: var(--orange);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+    .cta-button:hover {
+        border-color: var(--orange-dark);
+        background: var(--orange-dark);
+        color: white;
+    }
+
+@media (max-width: 768px) {
+    .homepage {
+        padding: 25px 18px 45px;
+    }
+
+    .welcome-section {
+        padding: 55px 35px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cta-banner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 550px) {
+    .homepage {
+        padding: 20px 15px 40px;
+    }
+
+    .welcome-section {
+        padding: 40px 25px;
+    }
+
+    .welcome-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .welcome-content p {
+        font-size: 0.95rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .primary-button,
+    .secondary-button {
+        width: 100%;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        padding: 22px;
+    }
+
+    .features-section {
+        padding-top: 50px;
+    }
+
+    .section-heading h2 {
+        font-size: 1.75rem;
+    }
+
+    .cta-banner {
+        margin-top: 45px;
+        padding: 30px 24px;
+    }
+
+        .cta-banner h2 {
+            font-size: 1.65rem;
+        }
+
+    .cta-button {
+        width: 100%;
+    }
+}
