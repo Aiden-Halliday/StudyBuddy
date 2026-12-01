@@ -1,0 +1,482 @@
+﻿
+/* StudyBuddy — Friend Requests */
+
+.sb-friend-requests {
+    --orange: #FE5000;
+    --orange-dark: #D94400;
+    --paper: #FFFCF7;
+    --beige: #F7F0E6;
+    --border: #EAE1D6;
+    --ink: #302C28;
+    --muted: #81786E;
+    color: var(--ink);
+    margin-top: 35px;
+    margin-bottom: 50px;
+}
+
+    .sb-friend-requests h1,
+    .sb-friend-requests h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        color: var(--ink);
+    }
+
+.sb-friend-header {
+    margin-bottom: 26px;
+}
+
+.sb-friend-eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--orange);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.sb-friend-header h1 {
+    margin: 0 0 10px;
+    font-size: clamp(2rem, 4vw, 2.4rem);
+    font-weight: 700;
+}
+
+.sb-friend-header p {
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Navigation tabs */
+
+.sb-friend-tabs {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sb-friend-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: #655D55;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .2s ease;
+}
+
+    .sb-friend-tab:hover {
+        background: #FFF0E6;
+        color: var(--orange);
+    }
+
+    .sb-friend-tab.active {
+        background: #FFF0E6;
+        border-color: #F0C7B5;
+        color: var(--orange-dark);
+    }
+
+.sb-friend-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 23px;
+    height: 23px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: var(--orange);
+    color: white;
+    font-size: .75rem;
+}
+
+/* Request cards */
+
+.sb-request-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.sb-request-card {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--beige);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+    .sb-request-card:hover {
+        border-color: #E9B49D;
+        box-shadow: 0 8px 20px rgba(48, 44, 40, .05);
+    }
+
+.sb-request-person {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.sb-request-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border: 3px solid var(--border);
+    border-radius: 50%;
+    background: #FFF0E6;
+    color: var(--orange);
+}
+
+    .sb-request-avatar i {
+        font-size: 1.8rem;
+    }
+
+.sb-request-info {
+    min-width: 0;
+}
+
+    .sb-request-info h2 {
+        margin: 0 0 7px;
+        font-size: 1.3rem;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+        .sb-request-info h2 a {
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+            .sb-request-info h2 a:hover {
+                color: var(--orange);
+            }
+
+.sb-request-date {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.sb-request-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+}
+
+/* Accept and reject */
+
+.sb-request-actions {
+    display: flex;
+    gap: 10px;
+}
+
+    .sb-request-actions form {
+        flex: 1;
+        min-width: 0;
+    }
+
+.sb-request-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px 15px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.sb-request-accept {
+    background: #EDF7F0;
+    border-color: #B8DCC6;
+    color: #34734B;
+}
+
+    .sb-request-accept:hover {
+        background: #4D9565;
+        border-color: #4D9565;
+        color: white;
+    }
+
+.sb-request-reject {
+    background: #FFF0E6;
+    border-color: #F0C7B5;
+    color: #B64A2C;
+}
+
+    .sb-request-reject:hover {
+        background: #C75B3A;
+        border-color: #C75B3A;
+        color: white;
+    }
+
+.sb-request-button:focus-visible,
+.sb-friend-tab:focus-visible {
+    outline: 3px solid rgba(254, 80, 0, .25);
+    outline-offset: 2px;
+}
+
+/* Empty state */
+
+.sb-request-empty {
+    text-align: center;
+    padding: 55px 25px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    background: var(--paper);
+}
+
+.sb-request-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 12px;
+    margin: 0 auto 20px;
+    background: #FFF0E6;
+    color: var(--orange);
+    font-size: 1.8rem;
+}
+
+.sb-request-empty h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.sb-request-empty p {
+    color: var(--muted);
+    margin: 0;
+}
+
+/* Alerts */
+
+.sb-friend-requests .alert-success {
+    background: #EDF7F0;
+    border: 1px solid #B8DCC6;
+    border-left: 4px solid #4D9565;
+    border-radius: 8px;
+    color: #34734B;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .sb-request-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .sb-friend-requests {
+        margin-top: 25px;
+    }
+
+    .sb-request-card {
+        padding: 18px;
+    }
+
+    .sb-request-avatar {
+        width: 57px;
+        height: 57px;
+    }
+
+    .sb-request-info h2 {
+        font-size: 1.1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sb-request-button,
+    .sb-request-card,
+    .sb-friend-tab {
+        transition: none;
+    }
+}
+
+/* My Friends page */
+
+/* Reuse the Friend Requests theme */
+
+.sb-my-friends .sb-friends-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Friend cards */
+
+.sb-my-friends .sb-friend-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    background: var(--beige);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+    .sb-my-friends .sb-friend-card:hover {
+        border-color: #E9B49D;
+        box-shadow: 0 8px 20px rgba(48, 44, 40, .05);
+    }
+
+.sb-my-friends .sb-friend-card-person {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.sb-my-friends .sb-friend-person-info {
+    min-width: 0;
+}
+
+    .sb-my-friends .sb-friend-person-info h2 {
+        margin: 0 0 8px;
+        font-size: 1.3rem;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .sb-my-friends .sb-friend-person-info a {
+        color: var(--ink);
+        text-decoration: none;
+    }
+
+        .sb-my-friends .sb-friend-person-info a:hover {
+            color: var(--orange);
+        }
+
+/* Connected status */
+
+.sb-my-friends .sb-friend-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #34734B;
+    font-size: .83rem;
+    font-weight: 600;
+}
+
+    .sb-my-friends .sb-friend-status i {
+        color: #4D9565;
+    }
+
+/* Profile bio */
+
+.sb-my-friends .sb-friend-bio {
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.sb-my-friends .sb-request-divider {
+    margin-top: auto;
+    margin-bottom: 18px;
+    min-height: 1px;
+}
+
+.sb-my-friends .sb-friend-card-person + .sb-request-divider {
+    margin-top: 22px;
+}
+
+/* Remove friend button */
+
+.sb-my-friends .sb-friend-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid #F0C7B5;
+    border-radius: 8px;
+    background: #FFF0E6;
+    color: #B64A2C;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+    .sb-my-friends .sb-friend-remove:hover {
+        background: #C75B3A;
+        border-color: #C75B3A;
+        color: white;
+    }
+
+    .sb-my-friends .sb-friend-remove:focus-visible {
+        outline: 3px solid rgba(254, 80, 0, .25);
+        outline-offset: 2px;
+    }
+
+/* Find friends button */
+
+.sb-my-friends .sb-friend-find-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 24px;
+    padding: 11px 18px;
+    background: var(--orange);
+    border: 1px solid var(--orange);
+    border-radius: 8px;
+    color: white;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease;
+}
+
+    .sb-my-friends .sb-friend-find-button:hover {
+        background: var(--orange-dark);
+        border-color: var(--orange-dark);
+        color: white;
+    }
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .sb-my-friends .sb-friends-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .sb-my-friends .sb-friend-card {
+        padding: 19px;
+    }
+
+    .sb-my-friends .sb-friend-person-info h2 {
+        font-size: 1.15rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sb-my-friends .sb-friend-card,
+    .sb-my-friends .sb-friend-remove,
+    .sb-my-friends .sb-friend-find-button {
+        transition: none;
+    }
+}

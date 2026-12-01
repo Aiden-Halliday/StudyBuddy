@@ -2,49 +2,81 @@
     ViewData["Title"] = "Create Chat Group";
 }
 
-<div class="container mt-4">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow-sm">
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0">Create Chat Group</h4>
-                </div>
+<link rel="stylesheet"
+      href="~/css/ChatGroup/ChatGroup.css"
+      asp-append-version="true" />
 
-                <div class="card-body">
-                    <form asp-action="Create" method="post">
-                        @Html.AntiForgeryToken()
+<div class="container sb-chat-create">
 
-                        <div class="mb-3">
-                            <label for="name" class="form-label">
-                                Group Name
-                            </label>
+    <header class="sb-chat-header">
+        <div>
+            <span class="sb-chat-eyebrow">New study space</span>
+            <h1>Create a Group</h1>
 
-                            <input type="text"
-                                   id="name"
-                                   name="name"
-                                   class="form-control"
-                                   maxlength="100"
-                                   placeholder="Enter a group name"
-                                   required />
-
-                            <span class="text-danger">
-                                @Html.ValidationMessage("name")
-                            </span>
-                        </div>
-
-                        <div class="d-flex justify-content-between">
-                            <a asp-action="Index"
-                               class="btn btn-outline-secondary">
-                                Cancel
-                            </a>
-
-                            <button type="submit" class="btn btn-primary">
-                                Create Group
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
+            <p>
+                Bring your study partners together
+                in one shared conversation.
+            </p>
         </div>
-    </div>
+    </header>
+
+    <section class="sb-chat-panel">
+
+        <div class="sb-panel-heading">
+            <h2>Group Details</h2>
+
+            <i class="bi bi-people"
+               style="color: #FE5000; font-size: 1.3rem;">
+            </i>
+        </div>
+
+        <div class="sb-panel-content">
+
+            <form asp-controller="ChatGroup"
+                  asp-action="Create"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="mb-4">
+
+                    <label for="name" class="form-label">
+                        Group Name
+                    </label>
+
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           class="form-control"
+                           maxlength="100"
+                           placeholder="e.g. Computer Science Study Group"
+                           required />
+
+                    <small class="text-muted d-block mt-2">
+                        Choose a name your study partners will recognize.
+                    </small>
+
+                    <span class="text-danger">
+                        @Html.ValidationMessage("name")
+                    </span>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 flex-wrap">
+
+                    <a asp-action="Index"
+                       class="sb-chat-button sb-chat-secondary">
+                        Cancel
+                    </a>
+
+                    <button type="submit"
+                            class="sb-chat-button sb-chat-primary">
+                        <i class="bi bi-plus-lg"></i>
+                        Create Group
+                    </button>
+
+                </div>
+            </form>
+
+        </div>
+    </section>
 </div>

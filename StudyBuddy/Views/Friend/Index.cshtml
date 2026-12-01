@@ -2,89 +2,169 @@
 
 @{
     ViewData["Title"] = "My Friends";
+    var friendCount = Model.Count();
 }
 
-<div class="container mt-4">
-    <div class="mb-4">
-        <h2>My Friends</h2>
-        <p class="text-muted">View and manage your StudyBuddy friends.</p>
-    </div>
+<link rel="stylesheet"
+      href="~/css/Friend/FriendRequests.css"
+      asp-append-version="true" />
 
-    <div class="d-flex gap-2 mb-4">
-        <a asp-controller="Friend" asp-action="Index" class="btn btn-primary">My Friends</a>
+<div class="container sb-friend-requests sb-my-friends">
 
-        <a asp-controller="Friend" asp-action="Requests" class="btn btn-outline-primary">Friend Requests</a>
-    </div>
+    <header class="sb-friend-header">
+        <span class="sb-friend-eyebrow">
+            Your connections
+        </span>
+
+        <h1>My Friends</h1>
+
+        <p>
+            View and manage your StudyBuddy friends.
+        </p>
+    </header>
+
+    <!-- Navigation -->
+
+    <nav class="sb-friend-tabs"
+         aria-label="Friends navigation">
+
+        <a asp-controller="Friend"
+           asp-action="Index"
+           class="sb-friend-tab active"
+           aria-current="page">
+
+            <i class="bi bi-people"></i>
+            My Friends
+
+            @if (friendCount > 0)
+            {
+                <span class="sb-friend-count">
+                    @friendCount
+                </span>
+            }
+        </a>
+
+        <a asp-controller="Friend"
+           asp-action="Requests"
+           class="sb-friend-tab">
+
+            <i class="bi bi-person-plus"></i>
+            Friend Requests
+        </a>
+
+    </nav>
 
     @if (TempData["Success"] != null)
     {
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <div class="alert alert-success alert-dismissible fade show"
+             role="status">
+
             @TempData["Success"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close">
+            </button>
         </div>
     }
 
+    <!-- Friends -->
     @if (Model.Any())
     {
-        <div class="row g-3">
+        <div class="sb-friends-grid">
+
             @foreach (var friend in Model)
             {
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card shadow-sm h-100">
-                        <div class="card-body p-4">
-                            @if (!string.IsNullOrEmpty(friend.ProfileImageKey))
-                            {
-                                <img src="@Url.Action("Image", "Profile",
-                                     new { userId = friend.Id })"
-                                     alt="Profile picture of @friend.DisplayName"
-                                     class="rounded-circle border"
-                                     style="width: 75px; height: 75px; object-fit: cover;" />
-                            }
-                            else
-                            {
-                                <div class="rounded-circle bg-light border d-flex
-                                    align-items-center justify-content-center"
-                                     style="width: 75px; height: 75px;">
-                                    <i class="bi bi-person fs-3 text-secondary"></i>
-                                </div>
-                            }
+                <article class="sb-friend-card">
 
-                            <h5 class="card-title">
-                                @friend.DisplayName
-                            </h5>
+                    <div class="sb-friend-card-person">
 
-                            @if (!string.IsNullOrWhiteSpace(friend.Bio))
-                            {
-                                <p class="text-muted">
-                                    @friend.Bio
-                                </p>
-                            }
+                        @if (!string.IsNullOrEmpty(friend.ProfileImageKey))
+                        {
+                            <img src="@Url.Action("Image", "Profile",
+                                         new { userId = friend.Id })"
+                                 alt="Profile picture of @friend.DisplayName"
+                                 class="sb-request-avatar" />
+                        }
+                        else
+                        {
+                            <div class="sb-request-avatar">
+                                <i class="bi bi-person"></i>
+                            </div>
+                        }
 
-                            <form asp-action="RemoveFriend"asp-route-id="@friend.Id" method="post" onsubmit="return confirm('Are you sure you want to remove this friend?');">
+                        <div class="sb-friend-person-info">
 
-                                @Html.AntiForgeryToken()
+                            <h2>
+                                <a asp-controller="Profile"
+                                   asp-action="DedicatedProfile"
+                                   asp-route-id="@friend.Id">
 
-                                <button type="submit" class="btn btn-outline-danger btn-sm">
-                                    <i class="bi bi-person-dash"></i> Remove Friend
-                                </button>
-                            </form>
+                                    @friend.DisplayName
+                                </a>
+                            </h2>
+
+                            <span class="sb-friend-status">
+                                <i class="bi bi-check-circle-fill"></i>
+                                Connected
+                            </span>
                         </div>
                     </div>
-                </div>
+
+                    @if (!string.IsNullOrWhiteSpace(friend.Bio))
+                    {
+                        <p class="sb-friend-bio">
+                            @friend.Bio
+                        </p>
+                    }
+
+                    <div class="sb-request-divider"></div>
+
+                    <form asp-controller="Friend"
+                          asp-action="RemoveFriend"
+                          asp-route-id="@friend.Id"
+                          method="post"
+                          onsubmit="return confirm('Are you sure you want to remove this friend?');">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="sb-friend-remove">
+
+                            <i class="bi bi-person-dash"></i>
+                            Remove Friend
+                        </button>
+                    </form>
+
+                </article>
             }
+
         </div>
     }
     else
     {
-        <div class="card shadow-sm text-center p-5">
-            <h5>You don't have any friends yet.</h5>
-            <p class="text-muted mb-3">
-                Search for other StudyBuddy users and send them friend requests.
+        <div class="sb-request-empty">
+
+            <div class="sb-request-empty-icon">
+                <i class="bi bi-people"></i>
+            </div>
+
+            <h2>No friends yet</h2>
+
+            <p>
+                Find other students and start building
+                your study network.
             </p>
 
-            <div>
-                <a asp-controller="Search" asp-action="Index" class="btn btn-primary">Find Friends</a>
-            </div>
+            <a asp-controller="Search"
+               asp-action="Index"
+               class="sb-friend-find-button">
+
+                <i class="bi bi-search"></i>
+                Find Study Partners
+            </a>
+
         </div>
     }
 
