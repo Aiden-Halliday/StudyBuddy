@@ -2,7 +2,9 @@
     ViewData["Title"] = "Access Denied";
 }
 
-<div class="container mt-4">
+<link rel="stylesheet" href="~/css/Account/AccessDenied.css" asp-append-version="true" />
+
+<div class="accessDeniedWrapper">
     <h1 class="h2">Access denied</h1>
 
     <p>
@@ -12,7 +14,7 @@
 
     <a asp-controller="Home"
        asp-action="Index"
-       class="btn btn-primary">
+       class="btn btn-primary returnHomeBtn">
         Return home
     </a>
 </div>

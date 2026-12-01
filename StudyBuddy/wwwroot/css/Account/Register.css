@@ -1,0 +1,91 @@
+﻿.registerFormWrapper {
+    display: flex;
+    justify-content: center;
+    padding: 156px 0;
+}
+
+#registerForm {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 40px;
+    background: #fffaf5;
+    border: 1px solid #eadfd3;
+    border-radius: 8px;
+}
+
+#registerForm h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.25rem;
+    line-height: 1.15;
+    color: #2b2b2b;
+}
+
+#registerForm .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+}
+
+#registerForm label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #2b2b2b;
+}
+
+#registerForm .form-control {
+    width: 100%;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid #eadfd3;
+    border-radius: 8px;
+    font: inherit;
+    box-shadow: none;
+}
+
+#registerForm .form-control:focus {
+    outline: none;
+    border-color: #ff4d00;
+    box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.15);
+}
+
+#registerSubmit {
+    margin-top: 8px;
+    padding: 12px 20px;
+    background: #ff4d00;
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#registerSubmit:hover {
+    filter: brightness(0.92);
+}
+
+#registerForm .form-footer {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #6b6560;
+}
+
+#registerForm .form-footer a {
+    color: #ff4d00;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#registerForm .form-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    #registerForm {
+        padding: 24px;
+    }
+}
