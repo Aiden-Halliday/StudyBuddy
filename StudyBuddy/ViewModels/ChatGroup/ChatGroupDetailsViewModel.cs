@@ -9,5 +9,7 @@ namespace StudyBuddy.ViewModels.ChatGroup
         public List<ChatMessage> Messages { get; set; } = new();
 
         public string NewMessage { get; set; } = string.Empty;
+
+        public List<ChatWarningViewModel> Warnings { get; set; } = new();
     }
 }

@@ -1,0 +1,211 @@
+﻿/* StuddyBuddy - Admin Styling */
+
+.sb-admin-page {
+    --admin-orange: #FE5000;
+    --admin-orange-dark: #D94400;
+    --admin-paper: #FFFCF7;
+    --admin-beige: #F7F0E6;
+    --admin-border: #EAE1D6;
+    --admin-ink: #302C28;
+    --admin-muted: #81786E;
+    color: var(--admin-ink);
+    margin-top: 35px;
+    margin-bottom: 50px;
+}
+
+    .sb-admin-page h1,
+    .sb-admin-page h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        color: var(--admin-ink);
+        font-weight: 700;
+    }
+
+    .sb-admin-page h1 {
+        font-size: clamp(2rem, 4vw, 2.4rem);
+    }
+
+    .sb-admin-page h2 {
+        font-size: 1.8rem;
+    }
+
+    .sb-admin-page p {
+        line-height: 1.6;
+    }
+
+    .sb-admin-page .text-muted {
+        color: var(--admin-muted) !important;
+    }
+
+    /* Cards and panels */
+
+    .sb-admin-page .card {
+        border: 1px solid var(--admin-border);
+        border-radius: 12px;
+        background: var(--admin-paper);
+        box-shadow: 0 5px 16px rgba(48, 44, 40, .04);
+        overflow: hidden;
+    }
+
+    .sb-admin-page .card-header {
+        padding: 16px 20px;
+        background: var(--admin-beige);
+        border-bottom: 1px solid var(--admin-border);
+        color: var(--admin-ink);
+    }
+
+        .sb-admin-page .card-header h5 {
+            font-weight: 700;
+        }
+
+    .sb-admin-page .card-body {
+        padding: 24px;
+    }
+
+    /* Tables */
+
+    .sb-admin-page .table {
+        --bs-table-bg: transparent;
+        --bs-table-color: var(--admin-ink);
+        margin-bottom: 0;
+    }
+
+        .sb-admin-page .table thead th {
+            background: var(--admin-beige);
+            color: var(--admin-ink);
+            border-bottom: 1px solid var(--admin-border);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .sb-admin-page .table td,
+        .sb-admin-page .table th {
+            padding: 14px 16px;
+            border-color: var(--admin-border);
+        }
+
+    .sb-admin-page .table-striped > tbody > tr:nth-of-type(odd) > * {
+        --bs-table-bg-type: #FFFCF7;
+    }
+
+    .sb-admin-page .table-hover > tbody > tr:hover > * {
+        --bs-table-bg-state: #FFF0E6;
+    }
+
+    /* Forms */
+
+    .sb-admin-page .form-control,
+    .sb-admin-page .form-select {
+        border: 1px solid var(--admin-border);
+        border-radius: 8px;
+        background-color: #FFFFFF;
+        color: var(--admin-ink);
+        padding: 10px 12px;
+    }
+
+        .sb-admin-page .form-control:focus,
+        .sb-admin-page .form-select:focus {
+            border-color: var(--admin-orange);
+            box-shadow: 0 0 0 3px rgba(254, 80, 0, .13);
+        }
+
+    .sb-admin-page .form-label {
+        color: var(--admin-ink);
+        font-weight: 600;
+    }
+
+    /* Buttons */
+
+    .sb-admin-page .btn {
+        border-radius: 8px;
+        font-weight: 600;
+        transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .sb-admin-page .btn-primary {
+        background: var(--admin-orange);
+        border-color: var(--admin-orange);
+        color: #FFFFFF;
+    }
+
+        .sb-admin-page .btn-primary:hover {
+            background: var(--admin-orange-dark);
+            border-color: var(--admin-orange-dark);
+            transform: translateY(-1px);
+        }
+
+    .sb-admin-page .btn-outline-primary {
+        color: var(--admin-orange);
+        border-color: var(--admin-orange);
+    }
+
+        .sb-admin-page .btn-outline-primary:hover {
+            background: var(--admin-orange);
+            border-color: var(--admin-orange);
+            color: #FFFFFF;
+        }
+
+    .sb-admin-page .btn-outline-secondary {
+        color: var(--admin-muted);
+        border-color: var(--admin-border);
+    }
+
+        .sb-admin-page .btn-outline-secondary:hover {
+            background: var(--admin-beige);
+            color: var(--admin-ink);
+            border-color: var(--admin-border);
+        }
+
+    /* Message and report content */
+
+    .sb-admin-page .admin-message-content {
+        min-height: 44px;
+        padding: 14px;
+        border: 1px solid var(--admin-border);
+        border-radius: 8px;
+        background: var(--admin-beige);
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .sb-admin-page .list-group-item {
+        border-color: var(--admin-border);
+        background: var(--admin-paper);
+    }
+
+    /* Moderation history */
+
+    .sb-admin-page .admin-history-item {
+        padding: 18px;
+        margin-bottom: 14px;
+        border: 1px solid var(--admin-border);
+        border-radius: 10px;
+        background: var(--admin-paper);
+    }
+
+        .sb-admin-page .admin-history-item:last-child {
+            margin-bottom: 0;
+        }
+
+    /* Responsive spacing */
+
+    @media (max-width: 576px) {
+        .sb-admin-page {
+            margin-top: 24px;
+        }
+
+            .sb-admin-page .card-body {
+                padding: 17px;
+            }
+
+            .sb-admin-page .table td,
+            .sb-admin-page .table th {
+                padding: 11px;
+            }
+    }
+
+    /* Available Skills header */
+    .sb-admin-page .admin-skills-header {
+        background-color: #FFF0C2;
+        color: #795500;
+        border-bottom: 1px solid #F5D98A;
+    }

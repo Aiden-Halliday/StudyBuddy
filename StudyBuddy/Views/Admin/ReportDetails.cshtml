@@ -4,7 +4,7 @@
     ViewData["Title"] = "Report Details";
 }
 
-<div class="container mt-4">
+<div class="sb-admin-page mt-4">
 
     @if (TempData["Success"] != null)
     {
@@ -132,6 +132,53 @@
             <div class="border rounded p-3 bg-light">
                 @Model.MessageContent
             </div>
+
+    
+            <hr />
+
+            <h6>Attached Files</h6>
+
+            @if (Model.Attachments.Any())
+            {
+                <div class="list-group">
+                    @foreach (var attachment in Model.Attachments)
+                    {
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between
+                                align-items-center flex-wrap gap-2">
+
+                                <div>
+                                    <strong>@attachment.FileName</strong>
+
+                                    <div class="text-muted small">
+                                        @attachment.ContentType
+                                    </div>
+                                </div>
+
+                                <span class="badge bg-secondary">
+                                    @((attachment.FileSize / 1024.0).ToString("N1")) KB
+                                </span>
+
+                                <a asp-controller="Admin"
+                                   asp-action="DownloadReportedAttachment"
+                                   asp-route-id="@attachment.ChatAttachmentId"
+                                   class="btn btn-sm btn-outline-primary mt-2">
+                                    <i class="bi bi-download"></i>
+                                    Download File
+                                </a>
+
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-muted mb-0">
+                    This message does not contain any attachments.
+                </p>
+            }
+
         </div>
     </div>
 

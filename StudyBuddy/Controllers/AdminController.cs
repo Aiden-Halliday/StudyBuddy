@@ -8,6 +8,7 @@ using StudyBuddy.Services;
 using StudyBuddy.ViewModels.Admin;
 using Microsoft.AspNetCore.SignalR;
 using StudyBuddy.Hubs;
+using Amazon.S3;
 
 namespace StudyBuddy.Controllers;
 
@@ -19,17 +20,20 @@ public class AdminController : Controller
     private readonly AdminUserService _accounts;
     private readonly IModerationService _moderation;
     private readonly IHubContext<ChatHub> _chatHub;
+    private readonly CloudflareR2Service _r2Service;
 
     public AdminController(
         ApplicationDbContext context,
         AdminUserService accounts,
         IModerationService moderation,
-        IHubContext<ChatHub> chatHub)
+        IHubContext<ChatHub> chatHub,
+        CloudflareR2Service r2Service)
     {
         _context = context;
         _accounts = accounts;
         _moderation = moderation;
         _chatHub = chatHub;
+        _r2Service = r2Service;
     }
 
     [HttpGet]
@@ -170,6 +174,8 @@ public class AdminController : Controller
                 .ThenInclude(m => m.ChatGroup)
             .Include(r => r.ChatMessage)
                 .ThenInclude(m => m.Sender)
+            .Include(r => r.ChatMessage)
+                .ThenInclude(m => m.Attachments)
             .Include(r => r.Reporter)
             .OrderBy(r => r.Status == MessageReportStatus.Pending ? 0 : 1)
             .ThenByDescending(r => r.CreatedUtc)
@@ -198,6 +204,8 @@ public class AdminController : Controller
                 .ThenInclude(m => m.ChatGroup)
             .Include(r => r.ChatMessage)
                 .ThenInclude(m => m.Sender)
+            .Include(r => r.ChatMessage)
+                .ThenInclude(m => m.Attachments)
             .Include(r => r.Reporter)
             .Include(r => r.ReviewedBy)
             .Include(r => r.Actions)
@@ -213,6 +221,15 @@ public class AdminController : Controller
             ChatMessageId = report.ChatMessageId,
             GroupName = report.ChatMessage.ChatGroup.Name,
             MessageContent = report.ChatMessage.Content,
+            Attachments = report.ChatMessage.Attachments
+                .Select(a => new AdminReportAttachmentViewModel
+                {
+                    ChatAttachmentId = a.ChatAttachmentId,
+                    FileName = a.FileName,
+                    ContentType = a.ContentType,
+                    FileSize = a.FileSize
+                })
+                .ToList(),
             IsMessageDeleted = report.ChatMessage.IsDeleted,
             SenderSuspendedUntilUtc = report.ChatMessage.Sender.SuspendedUntilUtc,
             MessageSenderName = report.ChatMessage.Sender.DisplayName,
@@ -240,6 +257,41 @@ public class AdminController : Controller
 
                 return View(model);
             }
+
+
+    [HttpGet]
+    public async Task<IActionResult> DownloadReportedAttachment(int id)
+    {
+        var attachment = await _context.ChatAttachments
+            .AsNoTracking()
+            .FirstOrDefaultAsync(a => a.ChatAttachmentId == id);
+
+        if (attachment == null)
+        {
+            return NotFound();
+        }
+
+        try
+        {
+            using var response = await _r2Service.GetObjectAsync(
+                attachment.StorageKey);
+
+            var memoryStream = new MemoryStream();
+
+            await response.ResponseStream.CopyToAsync(memoryStream);
+
+            memoryStream.Position = 0;
+
+            return File(
+                memoryStream,
+                attachment.ContentType,
+                attachment.FileName);
+        }
+        catch (AmazonS3Exception)
+        {
+            return NotFound();
+        }
+    }
 
 
     [HttpPost]

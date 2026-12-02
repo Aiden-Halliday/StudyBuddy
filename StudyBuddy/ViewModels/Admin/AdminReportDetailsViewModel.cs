@@ -35,6 +35,8 @@ namespace StudyBuddy.ViewModels.Admin
 
         public DateTime? ReviewedUtc { get; set; }
 
+        public List<AdminReportAttachmentViewModel> Attachments { get; set; } = new();
+
         public ICollection<AdminModerationActionViewModel> ModerationHistory
         { get; set; } = new List<AdminModerationActionViewModel>();
     }
