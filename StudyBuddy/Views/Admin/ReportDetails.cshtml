@@ -465,9 +465,7 @@
                             </h6>
 
                             <small class="text-muted">
-                                @action.CreatedUtc
-                                .ToLocalTime()
-                                .ToString("MMM dd, yyyy h:mm tt")
+                                @(action.CreatedUtc.ToLocalTime().ToString("MMM dd, yyyy h:mm tt"))
                             </small>
                         </div>
 
@@ -485,9 +483,7 @@
                         {
                             <p class="mb-0">
                                 <strong>Expiration:</strong>
-                                @action.ExpiresUtc.Value
-                                .ToLocalTime()
-                                .ToString("MMM dd, yyyy h:mm tt")
+                                @(action.ExpiresUtc.Value.ToLocalTime().ToString("MMM dd, yyyy h:mm tt"))
                             </p>
                         }
                     </div>
