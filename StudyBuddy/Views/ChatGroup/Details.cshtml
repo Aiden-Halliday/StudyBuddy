@@ -45,6 +45,49 @@
         </div>
     }
 
+    @if (Model.Warnings.Any())
+    {
+        <section class="sb-warning-container"
+                 aria-label="Account warnings">
+
+            <div class="sb-warning-heading">
+
+                <i class="bi bi-exclamation-triangle-fill"></i>
+
+                <h2>You've received a warning</h2>
+
+            </div>
+
+            <p class="sb-warning-intro">
+                An administrator has issued a warning regarding one
+                of your messages. Please review the details below.
+            </p>
+
+            @foreach (var warning in Model.Warnings)
+            {
+                <div class="sb-warning-item">
+
+                    <div class="sb-warning-meta">
+                        <strong>
+                            From: @warning.AdminName
+                        </strong>
+
+                        <small>
+                            @warning.CreatedUtc.ToLocalTime()
+                                .ToString("MMM dd, yyyy h:mm tt")
+                        </small>
+                    </div>
+
+                    <p class="sb-warning-comment">
+                        @warning.AdminComment
+                    </p>
+
+                </div>
+            }
+
+        </section>
+}
+
     <!-- Group header -->
 
     <header class="sb-chat-header">

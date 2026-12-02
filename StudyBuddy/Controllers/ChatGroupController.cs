@@ -308,10 +308,26 @@ namespace StudyBuddy.Controllers
                 .OrderBy(m => m.SentUtc)
                 .ToListAsync();
 
+
+            var warnings = await _context.ModerationActions
+                .Where(a =>
+                    a.ActionType == ModerationActionType.Warning &&
+                    a.MessageReport.ChatMessage.SenderId == user.Id)
+                .OrderByDescending(a => a.CreatedUtc)
+                .Select(a => new ChatWarningViewModel
+                {
+                    AdminName = a.Admin.DisplayName,
+                    AdminComment = a.AdminComment,
+                    CreatedUtc = a.CreatedUtc
+                })
+                .ToListAsync();
+
+
             var model = new ChatGroupDetailsViewModel
             {
                 Group = group,
-                Messages = messages
+                Messages = messages,
+                Warnings = warnings
             };
 
             return View(model);
