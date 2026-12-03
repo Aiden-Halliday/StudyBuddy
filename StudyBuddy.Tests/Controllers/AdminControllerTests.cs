@@ -18,7 +18,7 @@ public class AdminControllerTests
     private ApplicationDbContext NewContext() => new(_options);
 
     private AdminController NewController(ApplicationDbContext context) =>
-    new(context, null!, null!, null!);
+    new(context, null!, null!, null!, null!);
 
     [Fact]
     public async Task Index_NoUsers_ReturnsViewWithEmptyList()
@@ -28,8 +28,7 @@ public class AdminControllerTests
         var result = await NewController(context).Index();
 
         var view = Assert.IsType<ViewResult>(result);
-        var model =
-            Assert.IsAssignableFrom<List<AdminUserDisplayViewModel>>(view.Model);
+        var model = Assert.IsAssignableFrom<List<AdminUserDisplayViewModel>>(view.Model);
 
         Assert.Empty(model);
     }
@@ -47,16 +46,13 @@ public class AdminControllerTests
 
         var model = GetModel<List<AdminUserDisplayViewModel>>(result);
 
-        Assert.Equal(
-            new[] { "Alice", "Bob", "Charlie" },
-            model.Select(u => u.DisplayName));
+        Assert.Equal(new[] { "Alice", "Bob", "Charlie" }, model.Select(u => u.DisplayName));
     }
 
     [Fact]
     public async Task Index_MapsUserFieldsToViewModel()
     {
-        var created =
-            new DateTime(2026, 9, 1, 12, 0, 0, DateTimeKind.Utc);
+        var created = new DateTime(2026, 9, 1, 12, 0, 0, DateTimeKind.Utc);
 
         var user = NewUser("Alice", "alice@example.com");
         user.CreatedUtc = created;
@@ -66,8 +62,7 @@ public class AdminControllerTests
         using var context = NewContext();
         var result = await NewController(context).Index();
 
-        var row =
-            Assert.Single(GetModel<List<AdminUserDisplayViewModel>>(result));
+        var row = Assert.Single(GetModel<List<AdminUserDisplayViewModel>>(result));
 
         Assert.Equal(user.Id, row.Id);
         Assert.Equal("Alice", row.DisplayName);
@@ -83,8 +78,7 @@ public class AdminControllerTests
         using var context = NewContext();
         var result = await NewController(context).Index();
 
-        var row =
-            Assert.Single(GetModel<List<AdminUserDisplayViewModel>>(result));
+        var row = Assert.Single(GetModel<List<AdminUserDisplayViewModel>>(result));
 
         Assert.Equal(string.Empty, row.Email);
     }
@@ -112,9 +106,7 @@ public class AdminControllerTests
 
         var model = GetModel<List<AdminSkillViewModel>>(result);
 
-        Assert.Equal(
-            new[] { "Biology", "Calculus", "Physics" },
-            model.Select(s => s.Name));
+        Assert.Equal(new[] { "Biology", "Calculus", "Physics" }, model.Select(s => s.Name));
     }
 
     [Fact]
@@ -200,9 +192,7 @@ public class AdminControllerTests
 
             var redirect = Assert.IsType<RedirectToActionResult>(result);
 
-            Assert.Equal(
-                nameof(AdminController.Skills),
-                redirect.ActionName);
+            Assert.Equal(nameof(AdminController.Skills), redirect.ActionName);
 
             Assert.Null(redirect.ControllerName);
         }
@@ -289,9 +279,7 @@ public class AdminControllerTests
             var error = Assert.Single(
                 controller.ModelState[nameof(Skill.Name)]!.Errors);
 
-            Assert.Equal(
-                "A skill with this name already exists.",
-                error.ErrorMessage);
+            Assert.Equal("A skill with this name already exists.", error.ErrorMessage);
         }
 
         using var check = NewContext();

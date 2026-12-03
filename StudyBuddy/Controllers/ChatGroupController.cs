@@ -360,6 +360,12 @@ namespace StudyBuddy.Controllers
                 return NotFound();
             }
 
+            if (message.SenderId == user.Id)
+            {
+                TempData["Error"] = "You cannot report your own message.";
+                return RedirectToAction(nameof(Details), new { id = model.ChatGroupId });
+            }
+
             var isMember = await _context.ChatGroupMembers
                 .AnyAsync(m =>
                     m.ChatGroupId == model.ChatGroupId &&
