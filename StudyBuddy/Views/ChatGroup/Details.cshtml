@@ -1,8 +1,10 @@
-
 @model StudyBuddy.ViewModels.ChatGroup.ChatGroupDetailsViewModel
+@using System.Security.Claims
+
 
 @{
     ViewData["Title"] = Model.Group.Name;
+    var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 }
 
 <link rel="stylesheet"
@@ -73,7 +75,7 @@
                         </strong>
 
                         <small>
-                            @(warning.CreatedUtc.ToLocalTime() .ToString("MMM dd, yyyy h:mm tt"))
+                            @warning.CreatedUtc.ToLocalTime().ToString("MMM dd, yyyy h:mm tt")
                         </small>
                     </div>
 
@@ -261,101 +263,103 @@
                             }
 
                             <!-- Report message -->
+                            @if (message.SenderId != currentUserId)
+                            {
+                                <div class="mt-2">
 
-                            <div class="mt-2">
+                                    <details>
 
-                                <details>
-
-                                    <summary class="text-muted small">
-                                        <i class="bi bi-flag me-1"></i>
-                                        Report message
-                                    </summary>
-
-                                    <form asp-controller="ChatGroup"
-                                          asp-action="ReportMessage"
-                                          method="post"
-                                          class="mt-2 p-3 border rounded">
-
-                                        @Html.AntiForgeryToken()
-
-                                        <input type="hidden"
-                                               name="ChatMessageId"
-                                               value="@message.ChatMessageId" />
-
-                                        <input type="hidden"
-                                               name="ChatGroupId"
-                                               value="@Model.Group.ChatGroupId" />
-
-                                        <div class="mb-3">
-
-                                            <label for="reason-@message.ChatMessageId"
-                                                   class="form-label">
-
-                                                Reason for reporting
-                                            </label>
-
-                                            <select name="Reason"
-                                                    id="reason-@message.ChatMessageId"
-                                                    class="form-select"
-                                                    required>
-
-                                                <option value=""
-                                                        selected
-                                                        disabled>
-                                                    Select a reason...
-                                                </option>
-
-                                                <option value="0">
-                                                    Harassment
-                                                </option>
-
-                                                <option value="1">
-                                                    Spam
-                                                </option>
-
-                                                <option value="2">
-                                                    Inappropriate Content
-                                                </option>
-
-                                                <option value="3">
-                                                    Threats
-                                                </option>
-
-                                                <option value="4">
-                                                    Other
-                                                </option>
-
-                                            </select>
-                                        </div>
-
-                                        <div class="mb-3">
-
-                                            <label for="description-@message.ChatMessageId"
-                                                   class="form-label">
-
-                                                Additional details (optional)
-                                            </label>
-
-                                            <textarea name="Description"
-                                                      id="description-@message.ChatMessageId"
-                                                      class="form-control"
-                                                      rows="2"
-                                                      maxlength="1000"
-                                                      placeholder="Tell us a little more about the issue..."></textarea>
-
-                                        </div>
-
-                                        <button type="submit"
-                                                class="btn btn-outline-danger btn-sm">
-
+                                        <summary class="text-muted small">
                                             <i class="bi bi-flag me-1"></i>
-                                            Submit Report
+                                            Report message
+                                        </summary>
 
-                                        </button>
+                                        <form asp-controller="ChatGroup"
+                                              asp-action="ReportMessage"
+                                              method="post"
+                                              class="mt-2 p-3 border rounded">
 
-                                    </form>
-                                </details>
-                            </div>
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="ChatMessageId"
+                                                   value="@message.ChatMessageId" />
+
+                                            <input type="hidden"
+                                                   name="ChatGroupId"
+                                                   value="@Model.Group.ChatGroupId" />
+
+                                            <div class="mb-3">
+
+                                                <label for="reason-@message.ChatMessageId"
+                                                       class="form-label">
+
+                                                    Reason for reporting
+                                                </label>
+
+                                                <select name="Reason"
+                                                        id="reason-@message.ChatMessageId"
+                                                        class="form-select"
+                                                        required>
+
+                                                    <option value=""
+                                                            selected
+                                                            disabled>
+                                                        Select a reason...
+                                                    </option>
+
+                                                    <option value="0">
+                                                        Harassment
+                                                    </option>
+
+                                                    <option value="1">
+                                                        Spam
+                                                    </option>
+
+                                                    <option value="2">
+                                                        Inappropriate Content
+                                                    </option>
+
+                                                    <option value="3">
+                                                        Threats
+                                                    </option>
+
+                                                    <option value="4">
+                                                        Other
+                                                    </option>
+
+                                                </select>
+                                            </div>
+
+                                            <div class="mb-3">
+
+                                                <label for="description-@message.ChatMessageId"
+                                                       class="form-label">
+
+                                                    Additional details (optional)
+                                                </label>
+
+                                                <textarea name="Description"
+                                                          id="description-@message.ChatMessageId"
+                                                          class="form-control"
+                                                          rows="2"
+                                                          maxlength="1000"
+                                                          placeholder="Tell us a little more about the issue..."></textarea>
+
+                                            </div>
+
+                                            <button type="submit"
+                                                    class="btn btn-outline-danger btn-sm">
+
+                                                <i class="bi bi-flag me-1"></i>
+                                                Submit Report
+
+                                            </button>
+
+                                        </form>
+                                    </details>
+                                </div>
+                                }
                         }
                     </div>
                 }
